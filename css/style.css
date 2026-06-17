@@ -1,0 +1,537 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #9bb9e6;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 24px;
+    color: #2a5899b8;
+}
+
+.superior{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.breadcrumb{
+    font-size: 0.85rem;
+    color: #2e3031;
+    margin-bottom: 6px;
+}
+
+.superior h1{
+    font-size: 1.8rem;
+    color: #111827;
+}
+
+.container{
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+#tablaMedicamentos tbody tr.fila-seleccionada {
+    background-color: #3498db !important; 
+    color: white !important;              
+    cursor: pointer;
+}
+
+#tablaMedicamentos tbody tr:hover {
+    background-color: #18161600;
+    cursor: pointer;
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.medicamentos-accion,
+.categorias-accion {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.btnMedicamentos,
+.btnCategorias {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-agregar-medicamentos,
+.btn-agregar-categorias {
+    background: #ffffff;
+    color: rgb(255, 255, 255);
+    border: none;
+}
+.btn-agregar-medicamentos:hover,
+.btn-agregar-categorias:hover { background: #7a7f88; }
+
+.btnMedicamentos:hover:not(.btn-add-medicamentos),
+.btnCategorias:hover:not(.btn-add-categoria) { background: #7a7f88; }
+
+.lotes-accion {
+    display: flex;
+    gap: 8px;
+}
+
+.btnLote {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #3071c0;
+    background: #fff;
+    color: #1f2937;
+    transition: background 0.2s;
+}
+
+.btn-agregar-lote {
+    background: #5893ec;
+    color: white;
+    border: none;
+}
+.btn-agregar-lote:hover { background: #ffffff; }
+.btnLote:hover:not(.btn-add) { background: #0551eb; }
+
+.datos-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+.datos-tabla th {
+    text-align: left;
+    color: #8b95a1;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #466892;
+}
+
+.card{
+    background: #fff;
+    border: 1px solid #304f75;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 18px 20px;
+    overflow: hidden;
+}
+
+.span-2{
+    grid-column: span 3;
+    min-height: 95px;
+    
+}
+
+.span-5{
+    grid-column: span 8;
+    min-height: 155px;
+}
+
+.span-3{
+    grid-column: span 4;
+    min-height: 155px;
+}
+
+.span-full{
+    grid-column: 1 / -1;
+    min-height: 155px;
+    
+}
+
+.card h5{
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8b95a1;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+}
+
+.card h2{
+    font-size: 2rem;
+    font-weight: 700;
+    color: #334977;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.card h4{
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #050505;
+    margin-bottom: 8px;
+}
+
+.card p{
+    font-size: 0.9rem;
+    color: #0d0d0e;
+}
+
+.grid > .card:nth-child(1),
+.grid > .card:nth-child(2),
+.grid > .card:nth-child(3),
+.grid > .card:nth-child(4){
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.grid > .card:nth-child(5),
+.grid > .card:nth-child(6),
+.grid > .card:nth-child(7){
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+form {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    max-width: 400px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(114, 105, 196, 0.948);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+    border: 1px solid #0a0a0a;
+    border-radius: 4px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+button:hover {
+    background-color: #005a9e;
+}
+
+#Categorias {
+    background-color: transparent;
+    border: none;
+}
+
+.seleccionada {
+    background-color: #dbeafe !important;
+}
+
+.datos-tabla tbody tr {
+    cursor: pointer;
+}
+
+.datos-tabla tbody tr.seleccionada {
+    background-color: #dbeafe !important;
+}
+
+.datos-tabla tbody tr.seleccionada td {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+@media (max-width: 900px){
+    .grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .span-2,
+    .span-3,
+    .span-5,
+    .span-full{
+        grid-column: span 1;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px){
+    .grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    margin: auto;
+    background: transparent;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    background: #f4f8ff;
+    border: 1px solid #bfd4f2;
+    border-radius: 12px;
+    padding: 18px;
+    width: 350px;
+    max-width: 90%;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: #1e3a5f;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bfd4f2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #2a5899;
+    box-shadow: 0 0 5px rgba(42, 88, 153, 0.4);
+}
+
+form button {
+    margin-top: 15px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+form button[type="submit"] {
+    background: #2a5899;
+    color: white;
+}
+
+form button[type="submit"]:hover {
+    background: #1e3a5f;
+}
+
+#cerrarMedicamentos,
+#cerrarCategoria,
+#cerrarLotes {
+    background: #d1d5db;
+    color: #111827;
+    margin-left: 8px;
+}
+
+#cerrarMedicamentos:hover,
+#cerrarCategoria:hover,
+#cerrarLotes:hover {
+    background: #9ca3af;
+}
+
+body {
+    background: #f4f7f5;
+    color: #334155;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.superior h1 {
+    color: #166534;
+}
+
+.breadcrumb {
+    color: #64748b;
+}
+
+.card h2 {
+    color: #15803d;
+}
+
+.card h4 {
+    color: #166534;
+}
+
+.card h5 {
+    color: #475569;
+}
+
+.datos-tabla th {
+    color: #166534;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.datos-tabla td {
+    padding: 10px;
+}
+
+.datos-tabla tbody tr:hover {
+    background: #ecfdf5;
+}
+
+.datos-tabla tbody tr.seleccionada {
+    background: #bbf7d0 !important;
+}
+
+.datos-tabla tbody tr.seleccionada td {
+    color: #166534;
+    font-weight: bold;
+}
+
+.btnMedicamentos,
+.btnCategorias{
+    background: #ffffff;
+    color: rgb(7, 7, 7);
+    border: none;
+}
+.btnLote{
+    background: #89a893;
+    color: rgb(7, 7, 7);
+    border: none;
+}
+
+.btnMedicamentos:hover,
+.btnCategorias:hover,
+.btnLote:hover {
+    background: #a3b4b4;
+}
+
+form {
+    background: #7de6a0;
+    border: 1px solid #bbf7d0;
+}
+
+form label {
+    color: #201f1f;
+}
+
+form input,
+form select,
+form textarea {
+    border: 1px solid #86efac;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #15803d;
+    box-shadow: 0 0 5px rgba(21,128,61,0.3);
+}
+
+form button[type="submit"] {
+    background: #15803d;
+    color: white;
+}
+
+form button[type="submit"]:hover {
+    background: #166534;
+}
+
+#cerrarMedicamentos,
+#cerrarCategoria,
+#cerrarLotes {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#cerrarMedicamentos:hover,
+#cerrarCategoria:hover,
+#cerrarLotes:hover {
+    background: #cbd5e1;
+}
+
+#modalLotes form {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+#modalLotes label {
+    color: #166534;
+}
+
+#modalLotes input,
+#modalLotes select {
+    border: 1px solid #86efac;
+}
+
+#modalLotes form::-webkit-scrollbar-thumb {
+    background: #15803d;
+}
+.btnMedicamentos{
+    margin-top: -20px;
+}
+.btnCategorias{
+    margin-top: -20px;
+}
+.estado-pedidos{
+    background: #d1fae5;
+    border: 1px solid #86efac;
+}
+
+.badge-receta{
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-libre{
+    background: #f3f4f6;
+    color: #6b7280;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
